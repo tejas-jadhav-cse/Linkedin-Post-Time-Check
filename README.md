@@ -94,7 +94,8 @@ Built with React, TypeScript, Vite and Tailwind CSS. More in [TESTING.md](TESTIN
 
 ## Credits
 
-Designed and developed by **[Tejas Jadhav](https://github.com/tejas-jadhav-cse)**.
+Designed and developed by **[Tejas Jadhav](https://github.com/tejas-jadhav-cse)**.<br>
+ORCID: [https://orcid.org/0009-0007-3938-2009](https://orcid.org/0009-0007-3938-2009)
 
 The method for reading a post's time from its ID was first described by [Ollie Boyd](https://github.com/Ollie-Boyd/Linkedin-post-timestamp-extractor).
 

@@ -72,6 +72,8 @@ export function Layout({ children }: { children: ReactNode }) {
             <p className="text-sm text-muted">
               By{' '}
               <a className="link" href="https://github.com/tejas-jadhav-cse">Tejas Jadhav</a>
+              {' · '}
+              <a className="link" href="https://orcid.org/0009-0007-3938-2009">ORCID</a>
             </p>
           </div>
         </footer>
