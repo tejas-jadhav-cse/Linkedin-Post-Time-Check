@@ -4,6 +4,8 @@
 
 <br><br>
 
+<a href="https://tejas-jadhav-cse.github.io/Linkedin-Post-Time-Check/"><img src=".github/assets/live.svg" alt="Try it live" height="56"></a>
+&nbsp;
 <a href="https://github.com/tejas-jadhav-cse/Linkedin-Post-Time-Check"><img src=".github/assets/star.svg" alt="Star this repo" height="56"></a>
 &nbsp;
 <a href="https://github.com/tejas-jadhav-cse/Linkedin-Post-Time-Check/issues"><img src=".github/assets/report.svg" alt="Report a problem" height="56"></a>
