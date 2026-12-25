@@ -57,8 +57,6 @@ Every LinkedIn post ID has its creation time built in. The app reads it straight
 > [!NOTE]
 > LinkedIn doesn't officially document this. A scheduled post may show when its ID was made rather than when it went live. Private and deleted posts work too, but the app can't tell you whether a post still exists.
 
-The method was first described by [Ollie Boyd](https://github.com/Ollie-Boyd/Linkedin-post-timestamp-extractor).
-
 ## Run it yourself
 
 You need Node.js 20 or later.
@@ -94,6 +92,16 @@ Built with React, TypeScript, Vite and Tailwind CSS. More in [TESTING.md](TESTIN
 
 </details>
 
+## Credits
+
+Designed and developed by **[Tejas Jadhav](https://github.com/tejas-jadhav-cse)**.
+
+The method for reading a post's time from its ID was first described by [Ollie Boyd](https://github.com/Ollie-Boyd/Linkedin-post-timestamp-extractor).
+
+## License
+
+[MIT](LICENSE) © Tejas Jadhav. You can use, change and share this code as long as you keep the copyright notice.
+
 <br>
 
 <img src=".github/assets/footer.svg" alt="" width="100%">
@@ -102,6 +110,6 @@ Built with React, TypeScript, Vite and Tailwind CSS. More in [TESTING.md](TESTIN
 
 <div align="center">
 
-Made by [Tejas Jadhav](https://github.com/tejas-jadhav-cse). Not affiliated with LinkedIn.
+Not affiliated with LinkedIn.
 
 </div>

@@ -3,6 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "description": "Modern web application to extract exact timestamps from LinkedIn posts and comments",
+  "license": "MIT",
+  "author": "Tejas Jadhav (https://github.com/tejas-jadhav-cse)",
   "type": "module",
   "scripts": {
     "dev": "vite",
