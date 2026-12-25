@@ -1,34 +1,11 @@
-# Deploy to GitHub Pages, Netlify, Vercel, or any static hosting
+# Deploying
 
-## GitHub Pages
-To deploy to GitHub Pages:
+The app is a static site: run `npm run build` and serve `dist/`. There are no environment variables.
 
-1. Build the project:
-   ```bash
-   npm run build
-   ```
+- **Vercel:** import the repository. `vercel.json` already sends every address to the app.
+- **Netlify:** build command `npm run build`, publish directory `dist`. `public/_redirects` does the same job.
+- **Other hosts:** serve `index.html` for unknown paths, or opening `/formatter` directly returns a 404.
+- **GitHub Pages:** copy `dist/index.html` to `dist/404.html`. If the site lives under a sub-path, also set `base` in
+  `vite.config.ts` and `basename` on `BrowserRouter`.
 
-2. The `dist` folder contains the built files
-3. Deploy the contents of `dist` to your hosting service
-
-## Netlify
-1. Connect your GitHub repository to Netlify
-2. Set build command: `npm run build`
-3. Set publish directory: `dist`
-
-## Vercel
-1. Install Vercel CLI: `npm i -g vercel`
-2. Run: `vercel`
-3. Follow the prompts
-
-## Manual deployment
-1. Run `npm run build`
-2. Upload the contents of the `dist` folder to your web server
-
-## Environment Variables
-No environment variables are required for this application.
-All processing is done client-side.
-
-## HTTPS Requirement
-For the clipboard functionality to work properly, the application 
-should be served over HTTPS in production.
+Serve it over HTTPS, because browsers block the copy buttons otherwise.

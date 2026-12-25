@@ -1,109 +1,81 @@
-import type { ReactNode } from 'react';
-import { Moon, Sun, History, Linkedin, Wrench } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
-import { useApp } from '../context/AppContext';
-import { VersionNav } from './VersionNav';
+import type { ReactNode } from 'react'
+import { Moon, Sun } from 'lucide-react'
+import { Link, NavLink } from 'react-router-dom'
+import { useTheme } from '../hooks/useTheme'
+import { GitHubBox } from './GitHubBox'
 
-interface LayoutProps {
-  children: ReactNode;
-}
+const NAV = [
+  { to: '/', label: 'Checker' },
+  { to: '/formatter', label: 'Formatter' },
+]
 
-export const Layout = ({ children }: LayoutProps) => {
-  const { 
-    darkMode, 
-    toggleDarkMode, 
-    showHistory, 
-    setShowHistory
-  } = useApp();
-  
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
+export function Layout({ children }: { children: ReactNode }) {
+  const { dark, toggle } = useTheme()
 
   return (
-    <div className={`min-h-screen transition-all duration-300 ${
-      darkMode ? 'bg-gray-900' : 'bg-white'
-    }`}>
-      {/* Navigation */}
-      <nav className={`border-b ${darkMode ? 'border-gray-800' : 'border-gray-100'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-3">
-              <Link to="/" className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                  <Linkedin className="w-5 h-5 text-white" />
-                </div>
-                <span className={`text-xl font-bold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-                  TimestampExtractor
-                </span>
-              </Link>
-            </div>
-            <div className="flex items-center space-x-4">
-              <Link
-                to="/tools"
-                className={`p-2 rounded-lg transition-colors flex items-center ${
-                  darkMode 
-                    ? 'text-gray-400 hover:text-white hover:bg-gray-800' 
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                }`}
-              >
-                <Wrench className="w-5 h-5 mr-1" />
-                <span>Tools</span>
-              </Link>
-              {isHomePage && (
-                <button
-                  onClick={() => setShowHistory(!showHistory)}
-                  className={`p-2 rounded-lg transition-colors ${
-                    darkMode 
-                      ? 'text-gray-400 hover:text-white hover:bg-gray-800' 
-                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                  }`}
+    <div className="min-h-dvh p-2 sm:p-6 lg:py-10">
+      <div className="mx-auto flex max-w-[60rem] flex-col overflow-hidden rounded-lg border-4 border-edge bg-sheet">
+        <a
+          href="#content"
+          className="btn btn-primary absolute left-4 top-4 z-10 -translate-y-24 focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+
+        <header className="flex items-center justify-between gap-2 py-2 pl-4 pr-2 sm:pl-8 sm:pr-5">
+          <Link to="/" className="rounded text-lg font-extrabold leading-none tracking-tight sm:text-xl">
+            post time<span className="max-[400px]:sr-only"> checker</span>
+          </Link>
+          <div className="flex items-center">
+            <nav aria-label="Main" className="flex">
+              {NAV.map(({ to, label }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={({ isActive }) =>
+                    `flex min-h-11 items-center rounded-full px-3 font-medium underline-offset-8 transition sm:px-4 ${
+                      isActive
+                        ? 'text-ink underline decoration-tomato decoration-[3px]'
+                        : 'text-muted hover:text-ink'
+                    }`
+                  }
                 >
-                  <History className="w-5 h-5" />
-                </button>
-              )}
-              <button
-                onClick={toggleDarkMode}
-                className={`p-2 rounded-lg transition-colors ${
-                  darkMode 
-                    ? 'text-gray-400 hover:text-white hover:bg-gray-800' 
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                }`}
-              >
-                {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-              </button>
-            </div>
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
+            <button
+              type="button"
+              className="btn-icon"
+              onClick={toggle}
+              aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+            >
+              {dark ? <Sun size={20} aria-hidden /> : <Moon size={20} aria-hidden />}
+            </button>
           </div>
-        </div>
-      </nav>
+        </header>
 
-      {/* Page Content */}
-      <main>
-        {children}
-      </main>
+        <main id="content" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
 
-      {/* Version Navigation */}
-      {isHomePage && <VersionNav />}
+        <GitHubBox />
 
-      {/* Footer */}
-      <footer className={`border-t ${darkMode ? 'border-gray-800 bg-gray-900/50' : 'border-gray-200 bg-gray-50'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center">
-            <div className="flex items-center justify-center space-x-3 mb-4">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                <Linkedin className="w-5 h-5 text-white" />
-              </div>
-              <span className={`text-xl font-bold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-                TimestampExtractor
-              </span>
-            </div>
-            <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-              Built with React, TypeScript, and Tailwind CSS
+        <footer className="mt-10 px-5 pb-6 sm:px-8 sm:pb-8">
+          <p className="ml-auto max-w-sm text-sm text-muted sm:text-right">
+            Links are read in your browser and never sent anywhere. Not affiliated with LinkedIn.
+          </p>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <p aria-hidden className="text-3xl font-extrabold leading-none tracking-tighter sm:text-4xl">
+              post time checker
             </p>
-            <p className={`text-xs mt-2 ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-              © 2025 LinkedIn Timestamp Extractor. All rights reserved.
+            <p className="text-sm text-muted">
+              By{' '}
+              <a className="link" href="https://github.com/tejas-jadhav-cse">Tejas Jadhav</a>
             </p>
           </div>
-        </div>
-      </footer>
-    </div>  );
-};
+        </footer>
+      </div>
+    </div>
+  )
+}

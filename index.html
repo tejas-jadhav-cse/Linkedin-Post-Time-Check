@@ -4,10 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Extract exact timestamps from LinkedIn posts and comments with this modern web application" />
-    <meta name="keywords" content="LinkedIn, timestamp, extractor, OSINT, social media, React, TypeScript" />
-    <meta name="author" content="LinkedIn Timestamp Extractor" />
-    <title>LinkedIn Timestamp Extractor | Extract Post Timestamps</title>
+    <meta name="description" content="Paste a LinkedIn post or comment link to see exactly when it was published, in your timezone. Free, private, and no sign-in." />
+    <meta name="theme-color" content="#EDE4CB" />
+    <meta property="og:title" content="LinkedIn Post Time Checker" />
+    <meta property="og:description" content="See exactly when a LinkedIn post or comment was published." />
+    <title>LinkedIn Post Time Checker</title>
+    <script>
+      // Runs before first paint so the wrong theme never flashes.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('darkMode'); } catch (e) { /* storage blocked */ }
+        var dark = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'true';
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
