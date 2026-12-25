@@ -31,6 +31,11 @@ describe('timezone conversion', () => {
     expect(formatDate(at('2024-06-12T20:00:00Z'), 'UTC', 'en-GB')).toContain('12 June 2024');
   });
 
+  it('never uses a bare offset as a zone name', () => {
+    const names = listZones().map((zone) => formatZoneName(at('2024-01-15T12:00:00Z'), zone));
+    expect(names.filter((name) => /^GMT([+-]|$)/.test(name))).toEqual([]);
+  });
+
   it('only offers zones it can format', () => {
     expect(listZones().every(isValidZone)).toBe(true);
     expect(isValidZone('Mars/Olympus')).toBe(false);

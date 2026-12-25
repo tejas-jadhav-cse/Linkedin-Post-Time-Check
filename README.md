@@ -1,47 +1,105 @@
-# LinkedIn Post Time Checker
+<div align="center">
 
-Paste a LinkedIn post or comment link and see exactly when it was published, in your own timezone.
+<img src=".github/assets/banner.svg" alt="Post time checker. When was it posted? Paste a LinkedIn link, see the exact date and time." width="100%">
 
-Everything runs in the browser. No sign-in, no API key, and nothing is requested from LinkedIn.
+<br><br>
+
+<a href="https://github.com/tejas-jadhav-cse/Linkedin-Post-Time-Check"><img src=".github/assets/star.svg" alt="Star this repo" height="56"></a>
+&nbsp;
+<a href="https://github.com/tejas-jadhav-cse/Linkedin-Post-Time-Check/issues"><img src=".github/assets/report.svg" alt="Report a problem" height="56"></a>
+
+</div>
+
+<br>
+
+LinkedIn only tells you a post is "2w" or "1yr" old. Paste its link here and you get the exact date and time, in your own timezone. No sign-in, no API key, and your links never leave your browser.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/result-dark.png">
+  <img src=".github/assets/result-light.png" alt="A result: Thursday, 15 February 2024 at 4:15:02 pm India Standard Time, 2 years ago, with the same moment in UTC and New York time." width="100%">
+</picture>
+
+## Three steps
+
+| 1. Open the ••• menu | 2. Copy the link | 3. Paste it |
+| :--- | :--- | :--- |
+| It's at the top right of any post or comment. | Choose "Copy link to post" or "Copy link to comment". | The time appears straight away. |
+
+## What you get
+
+- **Your time first**, then UTC and any other timezone, with daylight saving handled.
+- **Comments and replies too**, shown next to the time of the original post.
+- **One-click copying**, including ISO 8601 and Unix time for spreadsheets and code.
+- **Recent checks**, kept only in your browser.
+- **A post formatter** that tidies spacing, adds hashtags and checks each platform's length limit.
+
+## Which links work
+
+| Link | Works? |
+| :--- | :--- |
+| Posts: `/posts/…` and `/feed/update/…` | Yes |
+| Comments and replies | Yes |
+| Embeds, bare post IDs and URNs | Yes |
+| `lnkd.in` short links | Open it first, then paste the full address |
+| Articles | Use the post that shared the article |
+| Profiles, company pages and jobs | No, they have no post ID |
 
 ## How it works
 
-LinkedIn post and comment IDs are 64-bit numbers whose leading bits are a Unix time in milliseconds. The app finds
-the ID in the link and shifts off the lowest 22 bits (`src/lib/linkedin.ts`). The method was first described by
-[Ollie Boyd](https://github.com/Ollie-Boyd/Linkedin-post-timestamp-extractor).
+Every LinkedIn post ID has its creation time built in. The app reads it straight from the link:
 
-**What that means for accuracy**
-
-- The time is when LinkedIn created the ID. LinkedIn doesn't officially document this, and a scheduled post may show
-  an earlier time than when it went live.
-- Private and deleted posts work too, but the app can't tell whether a post still exists.
-- The author's timezone isn't in the link, so it can't be shown.
-
-**Links that work:** `/posts/…`, `/feed/update/…` (activity, ugcPost and share), embeds, comment and reply links, and
-bare IDs or URNs.
-
-**Links that don't:** `lnkd.in` short links, articles, jobs, profiles and company pages. None of these contain a post
-ID, and the app explains what to do instead.
-
-There is also a post formatter at `/formatter` for tidying spacing, adding hashtags and checking length limits.
-
-## Development
-
-Needs Node.js 20 or later.
-
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm test
-npm run lint
-npm run build    # output in dist/
+```text
+7163845656166547457  >>  22  =  1707993902246  →  15 Feb 2024, 10:45:02 UTC
 ```
 
-| Path | What's there |
-| --- | --- |
-| `src/lib` | Link reading, timezones, formatting and storage. No React. |
-| `src/hooks` | Theme, clipboard, recent checks, saved timezone |
-| `src/components`, `src/pages` | Interface |
-| `src/index.css`, `tailwind.config.js` | Design system: colours, type scale, radii, buttons, inputs |
+> [!NOTE]
+> LinkedIn doesn't officially document this. A scheduled post may show when its ID was made rather than when it went live. Private and deleted posts work too, but the app can't tell you whether a post still exists.
 
-Built with React, TypeScript, Vite and Tailwind CSS. See [TESTING.md](TESTING.md) and [DEPLOY.md](DEPLOY.md).
+The method was first described by [Ollie Boyd](https://github.com/Ollie-Boyd/Linkedin-post-timestamp-extractor).
+
+## Run it yourself
+
+You need Node.js 20 or later.
+
+```bash
+git clone https://github.com/tejas-jadhav-cse/Linkedin-Post-Time-Check.git
+cd Linkedin-Post-Time-Check
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+<details>
+<summary><b>Commands and project layout</b></summary>
+
+<br>
+
+| Command | What it does |
+| :--- | :--- |
+| `npm test` | Runs the tests |
+| `npm run lint` | Checks the code style |
+| `npm run build` | Builds the site into `dist/` |
+
+| Path | What's there |
+| :--- | :--- |
+| `src/lib` | Link reading, timezones, formatting and storage |
+| `src/hooks` | Theme, clipboard, recent checks and saved timezone |
+| `src/components`, `src/pages` | Interface |
+| `src/index.css`, `tailwind.config.js` | Colours, type, buttons and inputs |
+
+Built with React, TypeScript, Vite and Tailwind CSS. More in [TESTING.md](TESTING.md) and [DEPLOY.md](DEPLOY.md).
+
+</details>
+
+<br>
+
+<img src=".github/assets/footer.svg" alt="" width="100%">
+
+<br>
+
+<div align="center">
+
+Made by [Tejas Jadhav](https://github.com/tejas-jadhav-cse). Not affiliated with LinkedIn.
+
+</div>

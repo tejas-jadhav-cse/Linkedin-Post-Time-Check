@@ -56,7 +56,9 @@ export function formatOffset(time: number, timeZone: string): string {
 
 /** Zone name in force at that moment, e.g. "Eastern Daylight Time". */
 export function formatZoneName(time: number, timeZone: string): string {
-  return zonePart(time, timeZone, 'long');
+  const name = zonePart(time, timeZone, 'long');
+  // Browsers without a name for the zone give a bare offset, which says nothing new.
+  return /^GMT([+-]|$)/.test(name) ? zoneLabel(timeZone) : name;
 }
 
 export function zoneLabel(zone: string): string {
